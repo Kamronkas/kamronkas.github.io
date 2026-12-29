@@ -1,53 +1,21 @@
 ---
 import { getCollection } from 'astro:content'
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BlogExplorer, isListedPost, toBlogPostSummary } from '@terrazzo/blog'
+import PageLayout from '../../layouts/PageLayout.astro'
+import { PAGES } from '../../config.ts'
 
-const title = 'Blog';
-const description = 'Latest articles.';
-const permalink = `${Astro.site.href}blog`;
-
-let allPosts = await getCollection('posts')
-allPosts = allPosts.sort((a, b) => new Date(b.data.publishDate).valueOf() - new Date(a.data.publishDate).valueOf());
+const posts = (await getCollection('blog', isListedPost))
+  .map(toBlogPostSummary)
+  .sort((a, b) => b.pubDate.localeCompare(a.pubDate))
 ---
 
-<BaseLayout title={title} description={description} permalink={permalink} current="blog">
-  <div class="container">
-    <h1>Blog</h1>
-    {allPosts.map((post, index) => {
-      const href = `/blog/${post.data.slug}`;
-      return (
-        <div>
-          { index !== 0 && <hr /> }
-          <div class="post-item">
-            <h2>
-              <a href={href}>{post.data.title}</a>
-            </h2>
-            <p>{post.data.description}</p>
-            <div class="post-item-footer">
-              <span class="post-item-date">— {post.data.publishDate}</span>
-            </div>
-          </div>
-        </div>
-      )
-    })}
-  </div>
-</BaseLayout>
+<PageLayout title={PAGES.blog.title} description={PAGES.blog.description}>
+  <Fragment slot="header">
+    <h1 class="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight">
+      {PAGES.blog.title}
+    </h1>
+    <p class="text-muted-foreground mt-4">{PAGES.blog.description}</p>
+  </Fragment>
 
-<style>
-  h2,
-  .post-item-footer {
-    font-family: var(--font-family-sans);
-    font-weight: 700;
-  }
-
-  .post-item-date {
-    color: var(--text-secondary);
-    text-align: left;
-    text-transform: uppercase;
-    margin-right: 16px;
-  }
-
-  hr {
-    margin: 60px auto;
-  }
-</style>
+  <BlogExplorer posts={posts} />
+</PageLayout>

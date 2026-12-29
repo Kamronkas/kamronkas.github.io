@@ -1,99 +1,152 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '@terrazzo/ui'
+import { getCollection } from 'astro:content'
+import {
+  formatPostDate,
+  formatReadingTime,
+  getFeaturedJournal,
+  isListedPost,
+  toBlogPostSummary,
+} from '@terrazzo/blog'
+import {
+  BuildLogTile,
+  BuildingTile,
+  ContactTile,
+  ExperimentsTile,
+  FeaturedTile,
+  IdentityTile,
+  LifeTile,
+  NotesTile,
+  NowTile,
+  StackTile,
+  ToolsTile,
+  WorkTile,
+  buildLog,
+} from '@terrazzo/portfolio'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { PAGES, SITE } from '../config.ts'
+import { EXPERIMENTS } from '../data/experiments.ts'
+import {
+  BUILDING,
+  CONTACT,
+  FEATURED,
+  IDENTITY,
+  LIFE,
+  NOW,
+  SELECTED_WORK,
+  STACK,
+  TOOLS,
+} from '../data/home.ts'
+import { ROLES } from '../data/work.ts'
 
-const title = 'My Astro Blog';
-const description = 'The perfect starter for your perfect blog.';
-const permalink = Astro.site.href;
+const posts = (await getCollection('blog', isListedPost))
+  .map(toBlogPostSummary)
+  .sort((a, b) => b.pubDate.localeCompare(a.pubDate))
+const latest = getFeaturedJournal(posts)
 ---
 
-<BaseLayout title={title} description={description} permalink={permalink}>
-  <div class="home-container">
-    <div class="home-copy">
-      <h1>Welcome to your new Astro Blog</h1>
-      <p>Check out the docs on <a href="https://www.github.com/Charca/astro-blog-template" target="_blank" rel="noopener">GitHub</a> to get started.</p>
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <main class="relative mx-auto w-full max-w-6xl px-3 py-4 sm:px-4 sm:py-6 md:px-6 lg:py-8">
+    <div class="bento-grid home-bento">
+      <IdentityTile {...IDENTITY} />
+      <NowTile {...NOW} />
+      <FeaturedTile {...FEATURED} />
+      <BuildingTile {...BUILDING} />
+      <ExperimentsTile items={EXPERIMENTS} href={withBase('/experiments/')} />
+      <StackTile items={STACK} />
+      <ToolsTile {...TOOLS} />
+      {latest ? (
+        <NotesTile
+          eyebrow={PAGES.blog.title}
+          title={latest.title}
+          description={latest.description}
+          href={latest.href}
+          tags={latest.tags}
+          meta={`${formatPostDate(latest.pubDate)} · ${formatReadingTime(latest.readingTime)}`}
+          action={latest.isSeries ? 'Read series' : 'Read note'}
+        />
+      ) : (
+        <NotesTile
+          eyebrow={PAGES.blog.title}
+          title="Journal coming soon"
+          description="No posts yet. Check back soon."
+          href={withBase('/blog/')}
+          tags={[]}
+          meta=""
+        />
+      )}
+      <LifeTile {...LIFE} />
+      <WorkTile {...SELECTED_WORK} themes={[...SELECTED_WORK.themes]} />
+      <BuildLogTile entries={buildLog(posts, ROLES)} />
+      <ContactTile {...CONTACT} />
     </div>
-
-    <div class="hero-image-container">
-      <picture>
-        <source srcset="/assets/home-illustration.webp" media="(min-width: 600px)">
-        <img class="hero-image" alt="Illustration of person reading a book" src="/assets/home-illustration-small.webp" width="550" height="466">
-      </picture>
-      <p class="caption">
-        Illustration by
-        <a href="https://icons8.com/illustrations/author/5c07e68d82bcbc0092519bb6" target="_blank" rel="noopener">Icons 8</a>
-        from
-        <a href="https://icons8.com/illustrations" target="_blank" rel="noopener">Ouch!</a>
-      </p>
-    </div>
-  </div>
+  </main>
 </BaseLayout>
 
 <style>
-  .home-container {
-    align-items: center;
-    display: flex;
-    flex: 1;
-    justify-content: center;
-    margin: 2em 0;
-    min-height: 400px;
+  .home-bento {
+    gap: 16px;
   }
-
-  .home-copy {
-    flex: 1;
-    padding: 0 1em;
+  .home-bento :global(.bento-tile) {
+    border-radius: var(--tile-radius);
+    box-shadow: 0 3px 8px hsl(var(--foreground) / 0.015);
   }
-
-  .home-copy h1 {
-    font-weight: 700;
-    margin-bottom: 0.5em;
-    line-height: 1.3;
+  .home-bento :global(.bento-tile:hover) {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px -20px hsl(var(--foreground) / 0.28);
   }
-
-  .home-copy p {
-    font-size: 1.4em;
+  .home-bento :global(.now-tile) {
+    background: hsl(var(--secondary) / 0.55);
   }
-
-  .hero-image-container {
-    margin: 0 1em;
-    text-align: center;
-  }
-
-  .hero-image-container picture {
-    display: block;
-    min-height: 250px;
-  }
-
-  .caption {
-    font-size: .8em;
-    font-style: italic;
-    text-align: left;
-  }
-
-  .hero-image {
-    width: 100%;
-    max-width: 550px;
-    margin-bottom: 1em;
-  }
-
-  @media (max-width: 1200px) {
-    p {
-      font-size: 1.2em;
+  @media (min-width: 1024px) {
+    .home-bento :global([data-tile='featured']) {
+      order: 3;
+      grid-column: span 7;
     }
-
-    .hero-image {
-      max-width: 400px;
+    .home-bento :global([data-tile='building']) {
+      order: 4;
+      grid-column: span 5;
+      padding-bottom: 110px;
+    }
+    .home-bento :global([data-tile='experiments']) {
+      order: 5;
+      grid-column: span 3;
+    }
+    .home-bento :global([data-tile='stack']) {
+      order: 6;
+      grid-column: span 3;
+    }
+    .home-bento :global([data-tile='work']) {
+      order: 7;
+      grid-column: span 3;
+    }
+    .home-bento :global([data-tile='tools']) {
+      order: 8;
+      grid-column: span 3;
+    }
+    .home-bento :global([data-tile='notes']) {
+      order: 9;
+      grid-column: span 7;
+    }
+    .home-bento :global([data-tile='life']) {
+      order: 10;
+      grid-column: span 5;
+    }
+    .home-bento :global([data-tile='log']) {
+      order: 11;
+      grid-column: span 6;
+    }
+    .home-bento :global([data-tile='contact']) {
+      order: 12;
+      grid-column: span 6;
     }
   }
-
-  @media (max-width: 800px) {
-    .home-container {
-      flex-direction: column;
+  @media (max-width: 639px) {
+    .home-bento {
+      gap: 12px;
     }
-
-    .home-copy {
-      flex: 0;
-      padding-bottom: 2em;
-      text-align: center;
+    .home-bento :global([data-tile='building']) {
+      padding-bottom: 110px;
     }
   }
 </style>

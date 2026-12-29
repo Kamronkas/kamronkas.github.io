@@ -1,6 +1,7 @@
 MIT License
 
-Copyright (c) 2022 Maxi Ferreira
+Copyright (c) 2026 Vatsal Trivedi
+Copyright (c) 2024 bue221 (https://github.com/bue221/astro-portfolio, the original template)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +20,22 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Third-party material included in this repository:
+
+- Work timeline, table of contents, share menu and gradient footer text are
+  adapted from chanhdai.com (https://github.com/ncdai/chanhdai.com),
+  MIT License, Copyright (c) 2026 Chánh Đại.
+- Web Audio playback is adapted from soundcn
+  (https://github.com/kapishdima/soundcn), MIT License,
+  Copyright (c) 2026 KapishDima. The minimap sound is by Kenney
+  (https://kenney.nl), CC0 1.0.
+- Interface icons are from Lucide (https://lucide.dev), ISC License.
+- Brand marks are from Simple Icons (https://simpleicons.org), CC0 1.0.
+  The brands themselves are trademarks of their owners.
+- Space Grotesk and IBM Plex Mono are under the SIL Open Font License 1.1;
+  see packages/ui/fonts/.
+- packages/seo/Analytics.astro is adapted from astro-analytics
+  (https://github.com/Destiner/astro-analytics), MIT License.

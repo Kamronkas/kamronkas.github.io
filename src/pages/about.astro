@@ -1,48 +1,110 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-
-const title = 'About';
-const description = 'About your blog.';
-const permalink = `${Astro.site.href}about`;
+import { withBase } from '@terrazzo/ui'
+import { LocationMap, Shelf, StackFolders } from '@terrazzo/portfolio'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { PAGES } from '../config.ts'
+import { FOLDERS, INTRO, PHOTOS, PLACES, SHELF } from '../data/about.ts'
 ---
 
-<BaseLayout title={title} description={description} permalink={permalink} current="about">
-  <div class="container">
-    <h1>About</h1>
-    <figure class="about-image">
-      <img src="/assets/about-illustration.webp" alt="Illustration of a notebook" width="330">
-      <figcaption>
-        Illustration by
-        <a href="https://icons8.com/illustrations/author/5c07e68d82bcbc0092519bb6" target="_blank" rel="noopener">Icons 8</a>
-        from
-        <a href="https://icons8.com/illustrations" target="_blank" rel="noopener">Ouch!</a>
-      </figcaption>
-    </figure>
-    <p>Text placeholder via <a href="https://jeffsum.com/" target="_blank">Jeffsum</a>.</p>
-    <p>So you two dig up, dig up dinosaurs? What do they got in there? King Kong? My dad once told me, laugh and the world laughs with you, Cry, and I'll give you something to cry about you little bastard! Life finds a way. God creates dinosaurs. God destroys dinosaurs. God creates Man. Man destroys God. Man creates Dinosaurs.</p>
-    <p>You really think you can fly that thing? You know what? It is beets. I've crashed into a beet truck. Forget the fat lady! You're obsessed with the fat lady! Drive us out of here! Is this my espresso machine? Wh-what is-h-how did you get my espresso machine?</p>
-    <p>Hey, you know how I'm, like, always trying to save the planet? Here's my chance. Hey, take a look at the earthlings. Goodbye! I was part of something special. Just my luck, no ice. You're a very talented young man, with your own clever thoughts and ideas. Do you need a manager?</p>
-    <p>Jaguar shark! So tell me - does it really exist? This thing comes fully loaded. AM/FM radio, reclining bucket seats, and... power windows. Yes, Yes, without the oops! You're a very talented young man, with your own clever thoughts and ideas. Do you need a manager?</p>
-    <p>Yes, Yes, without the oops! Do you have any idea how long it takes those cups to decompose. They're using our own satellites against us. And the clock is ticking. Do you have any idea how long it takes those cups to decompose. My dad once told me, laugh and the world laughs with you, Cry, and I'll give you something to cry about you little bastard!</p>
-  </div>
+<BaseLayout title={PAGES.about.title} description={PAGES.about.description}>
+  <main class="about-page relative w-full" transition:animate="fade">
+    <section
+      class="mx-auto w-full max-w-6xl px-5 pt-16 pb-16 sm:pt-24 sm:pb-20"
+      aria-labelledby="about-heading"
+    >
+      <div class="grid items-start gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:gap-16 lg:gap-24">
+        <div class="mx-auto w-full max-w-[420px] md:sticky md:top-24 md:mx-0 md:max-w-none">
+          <figure class="portrait-frame">
+            <img
+              src={withBase(INTRO.portrait)}
+              alt={INTRO.portraitAlt}
+              width={560}
+              height={650}
+              loading="eager"
+              decoding="async"
+              class="portrait-ink anim-float w-full"
+            />
+          </figure>
+        </div>
+
+        <div>
+          <h1
+            id="about-heading"
+            class="text-[2.75rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-6xl"
+          >
+            {INTRO.greeting}
+          </h1>
+
+          <div class="mt-10 space-y-7 sm:mt-12">
+            {INTRO.paragraphs.map((paragraph) => (
+              <p class="text-foreground/70 text-[1.0625rem] leading-[1.8] sm:text-lg sm:leading-[1.85]">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+
+          <p class="text-muted-foreground mt-10 font-mono text-[0.65rem] tracking-[0.14em] uppercase">
+            Work history lives on{' '}
+            <a
+              href={withBase('/work/')}
+              class="text-foreground underline-offset-4 hover:underline"
+            >
+              /work
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto w-full max-w-4xl px-5 py-10 sm:py-14">
+      <StackFolders folders={FOLDERS} />
+    </section>
+
+    <LocationMap places={PLACES} />
+
+    <section id="shelf" class="mx-auto w-full max-w-4xl px-5 py-16 sm:py-20">
+      <Shelf items={SHELF} />
+    </section>
+
+    <section
+      class="mx-auto w-full max-w-4xl px-5 pt-4 pb-24 sm:pb-32"
+      aria-labelledby="photos-heading"
+    >
+      <div class="flex items-baseline justify-between gap-4">
+        <h2
+          id="photos-heading"
+          class="text-2xl font-semibold tracking-tight sm:text-3xl"
+        >
+          {PHOTOS.title}
+        </h2>
+        <a
+          href={withBase(PHOTOS.link.href)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-muted-foreground hover:text-foreground font-mono text-xs tracking-wide transition-colors"
+        >
+          {PHOTOS.link.label}
+        </a>
+      </div>
+
+      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+        {PHOTOS.categories.map((cat) => (
+          <li>
+            <a
+              href={withBase(cat.href)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-muted-foreground hover:text-foreground font-mono text-sm tracking-[0.08em] uppercase transition-colors"
+            >
+              {cat.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <p class="text-foreground/65 mt-8 max-w-md text-base leading-relaxed">
+        {PHOTOS.text}
+      </p>
+    </section>
+  </main>
 </BaseLayout>
-
-<style>
-  .about-image {
-    float: right;
-    margin: -3em -7em 2em 2em;
-    max-width: 300px;
-  }
-
-  .about-image img {
-    border-radius: 8px;
-    margin-bottom: 1.5em;
-  }
-
-  @media (max-width: 1020px) {
-    .about-image {
-      float: none;
-      margin: 0 auto 2em;
-    }
-  }
-</style>
