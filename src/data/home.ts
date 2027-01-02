@@ -3,30 +3,30 @@ import { LINKS, SITE } from '../config.ts'
 import { ROLES } from './work.ts'
 
 export const IDENTITY = {
-  eyebrow: 'Engineer in Lisbon',
+  eyebrow: 'Computer Science Student in New York',
   name: SITE.title,
   statement:
-    'I build calm, fast web products: design systems, data-heavy dashboards, and the small tools that keep teams shipping.',
-  primary: { label: 'See the work', href: '/work/' },
+    'Currently exploring all corners of Computer Science, well rounded in multipe areas.',
+  primary: { label: 'My Experience', href: '/work/' },
   secondary: { label: 'About me', href: '/about/' },
-  location: { label: 'Based in Lisbon, Portugal', href: '/about/#place' },
+  location: { label: 'Based in Staten Island, New York', href: '/about/#place' },
   meta: [
     { label: 'Experience', value: `${yearsOfExperience(ROLES)} years` },
-    { label: 'Focus', value: 'Web / Design systems' },
-    { label: 'Based', value: 'Lisbon, PT' },
+    { label: 'Focus', value: 'Student' },
+    { label: 'Based', value: 'Staten Island, NY' },
   ],
 }
 
 export const NOW = {
-  role: 'Senior Product Engineer · Northwind Labs',
+  role: 'Computer Science Major',
   building:
-    'A design system and component library shared by four product teams.',
-  exploring: ['Design tokens', 'Edge rendering', 'Local-first apps'],
-  updated: 'October 2026',
+    'Developing my skills.',
+  exploring: ['Networking', 'Cybersecurity', 'Data Science & Analytics','Software Testing & Development'],
+  updated: 'January 2027',
 }
 
 export const FEATURED = {
-  name: 'Lumen',
+  name: 'Ford Price Predictor',
   description:
     'A small habit tracker that works offline and syncs when you are back online. No account, no tracking.',
   tags: ['Local-first', 'PWA', 'IndexedDB', 'Open source'],
@@ -37,10 +37,10 @@ export const FEATURED = {
 
 export const BUILDING = {
   status: 'Exploring',
-  title: 'Design system experiments',
+  title: 'Selfhosting',
   summary:
-    'Tokens, components, and docs that stay in sync with the code they describe.',
-  tags: ['Tokens', 'Components', 'Docs', 'Accessibility'],
+    '*Need selfhosting summart*',
+  tags: ['Docker Containers', 'Yaml', '*another 1*', 'Accessibility'],
   href: '/experiments/',
 }
 
@@ -48,12 +48,12 @@ export const SELECTED_WORK = {
   title: 'Selected work',
   themes: [
     { label: 'Design Systems', icon: 'layers' },
-    { label: 'Web Apps', icon: 'network' },
-    { label: 'Dashboards', icon: 'chart' },
-    { label: 'Developer Tools', icon: 'terminal' },
+    { label: 'Python', icon: 'network' },
+    { label: 'Selenium', icon: 'chart' },
+    { label: 'Docker', icon: 'terminal' },
   ] as const,
   href: '/work/',
-  action: 'View work',
+  action: 'View My Skills',
 }
 
 /** Names match brand icons in packages/ui/brands.ts; others get a monogram. */
@@ -70,24 +70,24 @@ export const STACK = [
 
 export const TOOLS = {
   title: 'Current rotation',
-  description: 'Apps I keep open for design, planning, and writing.',
-  tools: ['Figma', 'Linear', 'Notion', 'Raycast'],
+  description: 'Software that get me through my day to day.',
+  tools: ['VSCode', 'Obsidian', 'Notion', 'Spotify'],
 }
 
 export const LIFE = {
-  title: 'Life outside code',
+  title: 'Life away from the keyboard',
   interests: [
     {
-      label: 'Photography',
-      href: LINKS.instagram,
+      label: 'Gym',
+      href: LINKS.Hevy,
       external: true,
       icon: 'camera',
     },
-    { label: 'Travel', href: LINKS.instagram, external: true, icon: 'compass' },
-    { label: 'Design', href: LINKS.dribbble, external: true, icon: 'triangle' },
+    { label: 'Music', href: LINKS.Spotify, external: true, icon: 'compass' },
+    { label: 'Reels', href: LINKS.instagram, external: true, icon: 'triangle' },
     { label: 'Open Source', href: LINKS.github, external: true, icon: 'spark' },
   ] satisfies IconLink[],
-  caption: 'Photography and long walks when I am away from the keyboard.',
+  caption: 'The gym and my headphones are top priority when I am away from the keyboard.',
 }
 
 export const CONTACT = {

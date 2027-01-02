@@ -6,14 +6,14 @@
 
 export const SITE = {
   /** Your name; used as the site title. */
-  title: 'Alex Morgan',
+  title: 'Kamron Smith',
   description:
     'Product engineer in Lisbon. Design systems, web apps, and small tools that ship.',
   /** Default author on posts and in feeds. */
-  author: 'Alex Morgan',
+  author: 'Kamron Smith',
   jobTitle: 'Product Engineer',
   /** Letter in the header badge. */
-  monogram: 'A',
+  monogram: 'K',
   /** Letters on generated share images. */
   ogMonogram: 'AM',
   lang: 'en',
@@ -22,12 +22,12 @@ export const SITE = {
 }
 
 export const LINKS = {
-  email: 'mailto:hello@example.com',
-  github: 'https://github.com',
-  linkedin: 'https://linkedin.com',
-  instagram: 'https://instagram.com',
-  dribbble: 'https://dribbble.com',
-  behance: 'https://behance.net',
+  email: 'mailto:kamronkasmith@gmail.com',
+  github: 'https://github.com/Kamronkas',
+  linkedin: 'https://www.linkedin.com/in/kamronkasmith/',
+  instagram: 'https://www.instagram.com/kamronkas/',
+  Spotify: 'https://open.spotify.com/user/31j7cds2ukk4xhlyz5dd4yau4xpq',
+  Hevy: 'https://hevy.com/user/aerialblade',
   devto: 'https://dev.to',
 }
 
@@ -41,7 +41,7 @@ export const SOCIALS = [
 export const NAV = [
   { label: 'About', href: '/about/' },
   { label: 'Work', href: '/work/' },
-  { label: 'Experiments', href: '/experiments/' },
+  { label: 'Projects', href: '/experiments/' },
   { label: 'Journal', href: '/blog/' },
 ]
 
@@ -57,8 +57,8 @@ export const PAGES = {
       'I build design systems and the web apps that use them, and lead projects from the first sketch to the production release.',
   },
   experiments: {
-    title: 'Experiments',
-    description: 'Side projects, tools, and design studies.',
+    title: 'Projects',
+    description: 'Side projects and hobbyistic ventures.',
   },
   blog: {
     title: 'Journal',
