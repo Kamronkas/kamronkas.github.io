@@ -62,14 +62,14 @@ export const SHELF: ShelfItem[] = [
     title: 'UI Experiments',
     author: 'Dribbble',
     category: 'craft',
-    href: LINKS.dribbble,
+    href: LINKS.github,
     external: true,
   },
   {
     title: 'Design Work',
     author: 'Behance',
     category: 'craft',
-    href: LINKS.behance,
+    href: LINKS.github,
     external: true,
   },
   {
@@ -103,7 +103,7 @@ export const PHOTOS = {
     { label: 'All', href: LINKS.instagram },
     { label: 'Streets', href: LINKS.instagram },
     { label: 'Travel', href: LINKS.instagram },
-    { label: 'Design', href: LINKS.dribbble },
+    { label: 'Design', href: LINKS.github },
   ],
   text: 'Travel photos and visual notes live on Instagram: coastlines, streets, and whatever else was worth stopping for.',
 }
